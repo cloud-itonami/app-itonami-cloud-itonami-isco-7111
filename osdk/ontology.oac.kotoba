@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7111
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.housebuildersitecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7111")
+  (:iri-base "https://itonami.cloud/ns/house-builder-site-coordination#")
+
+  (class :house-builder-site-coordination/HouseBuilderCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:house-builder-site-coordination/DomainGovernedArtifact])
+    (:primary-key :house-builder-site-coordination/entityId)
+    (:required [:house-builder-site-coordination/entityId :house-builder-site-coordination/crewName :house-builder-site-coordination/crewSize :house-builder-site-coordination/iscoCode :house-builder-site-coordination/certificationLevel :house-builder-site-coordination/activeSince])
+    (:invariant "Every actor invocation must traverse :intake -> :advise -> :govern -> :decide before reaching :commit or :request-approval.")
+    (:meaning "governor-gated actor pipeline orchestrator"))
+
+  (class :house-builder-site-coordination/JobSite
+    (:extends [:kotoba/Resource])
+    (:implements [:house-builder-site-coordination/DomainGovernedArtifact])
+    (:primary-key :house-builder-site-coordination/entityId)
+    (:required [:house-builder-site-coordination/entityId :house-builder-site-coordination/siteName :house-builder-site-coordination/siteAddress :house-builder-site-coordination/phase :house-builder-site-coordination/structuralQualityScore :house-builder-site-coordination/lastInspection])
+    (:invariant "No decision may bypass the governor; hard holds require human-in-the-loop interrupt and cannot be auto-resolved.")
+    (:meaning "independent governance gate"))
+
+  (class :house-builder-site-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:house-builder-site-coordination/DomainGovernedArtifact])
+    (:primary-key :house-builder-site-coordination/entityId)
+    (:required [:house-builder-site-coordination/entityId :house-builder-site-coordination/orderNumber :house-builder-site-coordination/materialCategory :house-builder-site-coordination/quantity :house-builder-site-coordination/estimatedDelivery :house-builder-site-coordination/isFulfilled])
+    (:invariant "Advisor output must be consumed by the governor stage; the advisor cannot directly commit or escalate.")
+    (:meaning "advisory reasoning node"))
+
+  (class :house-builder-site-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:house-builder-site-coordination/DomainGovernedArtifact])
+    (:primary-key :house-builder-site-coordination/entityId)
+    (:required [:house-builder-site-coordination/entityId :house-builder-site-coordination/decisionType :house-builder-site-coordination/pipelineStage :house-builder-site-coordination/isHardHold :house-builder-site-coordination/decidedAt :house-builder-site-coordination/auditHash])
+    (:invariant "Structural quality scores must be derived from physics.edn probe measurements, not manual entry.")
+    (:meaning "structural quality measurement instrument"))
+
+  (class :house-builder-site-coordination/WorkerSafetyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:house-builder-site-coordination/DomainGovernedArtifact])
+    (:primary-key :house-builder-site-coordination/entityId)
+    (:required [:house-builder-site-coordination/entityId :house-builder-site-coordination/workerId :house-builder-site-coordination/incidentType :house-builder-site-coordination/severity :house-builder-site-coordination/occurredAt :house-builder-site-coordination/isResolved])
+    (:invariant "Every GovernorDecision must carry a non-null auditHash; ledger entries are append-only and tamper-evident.")
+    (:meaning "immutable decision record store"))
+
+  (class :house-builder-site-coordination/HousingContinuityPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:house-builder-site-coordination/DomainGovernedArtifact])
+    (:primary-key :house-builder-site-coordination/entityId)
+    (:required [:house-builder-site-coordination/entityId :house-builder-site-coordination/planName :house-builder-site-coordination/targetOccupancy :house-builder-site-coordination/currentOccupancy :house-builder-site-coordination/transitionDate :house-builder-site-coordination/isComplete])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A plan ensuring housing continuity across job sites, tracking occupancy and transition schedules."))
+
+  (relation :house-builder-site-coordination/crewAssignedToSite
+    (:from :house-builder-site-coordination/HouseBuilderCrew)
+    (:to :house-builder-site-coordination/JobSite)
+    (:foreign-key :house-builder-site-coordination/entityId))
+
+  (relation :house-builder-site-coordination/siteHasSupplyOrders
+    (:from :house-builder-site-coordination/JobSite)
+    (:to :house-builder-site-coordination/SupplyOrder)
+    (:foreign-key :house-builder-site-coordination/entityId))
+
+  (relation :house-builder-site-coordination/siteHasSafetyRecords
+    (:from :house-builder-site-coordination/JobSite)
+    (:to :house-builder-site-coordination/WorkerSafetyRecord)
+    (:foreign-key :house-builder-site-coordination/entityId))
+
+  (relation :house-builder-site-coordination/governorDecidedOnSite
+    (:from :house-builder-site-coordination/GovernorDecision)
+    (:to :house-builder-site-coordination/JobSite)
+    (:foreign-key :house-builder-site-coordination/entityId))
+
+  (relation :house-builder-site-coordination/siteSupportsContinuityPlan
+    (:from :house-builder-site-coordination/JobSite)
+    (:to :house-builder-site-coordination/HousingContinuityPlan)
+    (:foreign-key :house-builder-site-coordination/entityId))
+
+  (action :house-builder-site-coordination/register-crew
+    (:target :house-builder-site-coordination/HouseBuilderCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new house-building crew with ISCO-08 7111 certification and assign initial job sites."))
+
+  (action :house-builder-site-coordination/approve-supply-order
+    (:target :house-builder-site-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a pending supply order through the governor pipeline, triggering the commit stage if all safety and quality checks pass."))
+
+  (action :house-builder-site-coordination/escalate-safety-event
+    (:target :house-builder-site-coordination/WorkerSafetyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalate a worker safety record to human-in-the-loop review when severity is high or critical."))
+
+  (action :house-builder-site-coordination/commit-governor-decision
+    (:target :house-builder-site-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit a governor decision to the audit ledger after the decide stage passes the ok? predicate."))
+
+  (action :house-builder-site-coordination/activate-continuity-plan
+    (:target :house-builder-site-coordination/HousingContinuityPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate a housing continuity plan and begin tracking occupancy transitions across job sites."))
+
+)
