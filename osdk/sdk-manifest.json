@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-711-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7111",
+  "ontologySha256": "395130a2623c1b06a0b43edc16fe147dbfb4aef19a763974b786d7c6ac65970b",
+  "ontologyMetadataSha256": "5b7c187eca6486181a75f73322ad450e29fc06893fcf5a437d37f6d4c7f6d499",
+  "sdkTreeSha256": "f9d6a6c78f94168e76f383e36ea42f8cb72ec252ec1af91cc22d05b034a33999",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "425b5aba6c06326454139772c93e6218324ad2fd7a3bd81a24045a6b035d91fe"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "bccceea6ef8c99bdadc4a957df2e3731d1fdd698e8e82b546ef3a11971b612ca"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5537220141fb1e29989a2404af3e9e2c91c063fe8cd75b86efe0828f17079c38"
+    },
+    {
+      "path": "sdk/ontology/actions/activateContinuityPlan.ts",
+      "sha256": "793b6e53f8aecb661d6834fcb837454bccf1ab22267dabbb704ce2af2f689a53"
+    },
+    {
+      "path": "sdk/ontology/actions/approveSupplyOrder.ts",
+      "sha256": "ee043b0410da8452df532f621072634c9eb260548e39ee2cd390caaef94d7446"
+    },
+    {
+      "path": "sdk/ontology/actions/commitGovernorDecision.ts",
+      "sha256": "75704fb101d216349a15bf4cbf4216aee036c3adee693b2b1c911cfcad829cf1"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateSafetyEvent.ts",
+      "sha256": "3ee9001e99e720d6f7990b15b2b4da4f974b77a2fcf49d2bed975892d3df80eb"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCrew.ts",
+      "sha256": "846690bc9e3c7a4d6d4bfb891f6be950879ca913e04700a883acfab741715acc"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f061ee6166d0a5e21d0160f6a3d34cbebe03fd58c8ed97f999a5276f10a02d6a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "120a5eebe8dc035aba6969690795957e0c6ae20d0fc7bb70944dfc88d64809bb"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "d520de79b3454eeb22454ccd4fb917b93ac100ff1b57025732bcd1cf38ed9374"
+    },
+    {
+      "path": "sdk/ontology/objects/HouseBuilderCrew.ts",
+      "sha256": "af87405b5e0b93b46509b712780c670d9b505a02f43a8476b6325919736b1d7b"
+    },
+    {
+      "path": "sdk/ontology/objects/HousingContinuityPlan.ts",
+      "sha256": "2ce8187986efa56a621fba74098225c714bc30f391dc52a04f1fb5c721beeb21"
+    },
+    {
+      "path": "sdk/ontology/objects/JobSite.ts",
+      "sha256": "68af3bfbd4d91f63419e9252cb79f30bd8c4a1d26e1904f7161f4810d5b5f2bb"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "07b59b903b8ca8b1f1f5e8c553880cf28264da85183702388c1e8c726e53605c"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkerSafetyRecord.ts",
+      "sha256": "c1233aa0de6de632c18b8aa2266ea670bb00671ce3d79934b59cc3b0822384cb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
