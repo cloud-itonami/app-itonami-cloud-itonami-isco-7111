@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JobSite } from './JobSite.js';
+import type { Isco7111SchemeEntry } from './Isco7111SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HousingContinuityPlan {
+export namespace Isco7111Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentOccupancy'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isComplete'
-    | 'planName'
-    | 'targetOccupancy'
-    | 'transitionDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supportingSites: $SingleLinkAccessor<JobSite>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7111SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace HousingContinuityPlan {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentOccupancy'
-     */
-    readonly currentOccupancy: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace HousingContinuityPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanName'
+     *   display name: 'ReceiptId'
      */
-    readonly planName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TargetOccupancy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetOccupancy: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransitionDate'
+     *   display name: 'RootCid'
      */
-    readonly transitionDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace HousingContinuityPlan {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HousingContinuityPlan, HousingContinuityPlan.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7111Receipt, Isco7111Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HousingContinuityPlan.Props = keyof HousingContinuityPlan.Props,
-  > = $Osdk.Instance<HousingContinuityPlan, OPTIONS, K>;
+    K extends keyof Isco7111Receipt.Props = keyof Isco7111Receipt.Props,
+  > = $Osdk.Instance<Isco7111Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HousingContinuityPlan.Props = keyof HousingContinuityPlan.Props,
+    K extends keyof Isco7111Receipt.Props = keyof Isco7111Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HousingContinuityPlan extends $ObjectTypeDefinition {
+export interface Isco7111Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HousingContinuityPlan';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7111Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HousingContinuityPlan.ObjectSet;
-    props: HousingContinuityPlan.Props;
-    linksType: HousingContinuityPlan.Links;
-    strictProps: HousingContinuityPlan.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HousingContinuityPlan';
-    description: 'A plan ensuring housing continuity across job sites, tracking occupancy and transition schedules.';
-    displayName: 'Housing Continuity Plan';
+    objectSet: Isco7111Receipt.ObjectSet;
+    props: Isco7111Receipt.Props;
+    linksType: Isco7111Receipt.Links;
+    strictProps: Isco7111Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7111Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7111.';
+    displayName: 'ISCO-7111 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface HousingContinuityPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportingSites: $ObjectMetadata.Link<JobSite, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7111SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface HousingContinuityPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentOccupancy'
-       */
-      currentOccupancy: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface HousingContinuityPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'OntologyVerificationState'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanName'
+       *   display name: 'ReceiptId'
        */
-      planName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetOccupancy'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetOccupancy: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransitionDate'
+       *   display name: 'RootCid'
        */
-      transitionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface HousingContinuityPlan extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HousingContinuityPlan';
+    rid: 'ri.Isco7111Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HousingContinuityPlan = {
+export const Isco7111Receipt = {
   type: 'object',
-  apiName: 'HousingContinuityPlan',
+  apiName: 'Isco7111Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HousingContinuityPlan',
+    rid: 'ri.Isco7111Receipt',
   },
-} satisfies HousingContinuityPlan & { internalDoNotUseMetadata: { rid: string } } as HousingContinuityPlan;
+} satisfies Isco7111Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7111Receipt;
