@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HouseBuilderCrew } from './HouseBuilderCrew.js';
-import type { SupplyOrder } from './SupplyOrder.js';
-import type { WorkerSafetyRecord } from './WorkerSafetyRecord.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { HousingContinuityPlan } from './HousingContinuityPlan.js';
+import type { Isco7111ConceptNode } from './Isco7111ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,30 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace JobSite {
+export namespace Isco7111CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastInspection'
-    | 'phase'
-    | 'siteAddress'
-    | 'siteName'
-    | 'structuralQualityScore'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedCrews: $SingleLinkAccessor<HouseBuilderCrew>;
-    readonly continuityPlans: HousingContinuityPlan.ObjectSet;
-    readonly governingDecisions: $SingleLinkAccessor<GovernorDecision>;
-    readonly safetyRecords: WorkerSafetyRecord.ObjectSet;
-    readonly supplyOrders: SupplyOrder.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7111ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace JobSite {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,33 +82,33 @@ export namespace JobSite {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'MappingRelation'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Phase'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phase: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteAddress'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteAddress: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StructuralQualityScore'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly structuralQualityScore: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,35 +124,35 @@ export namespace JobSite {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<JobSite, JobSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7111CrosswalkEdge, Isco7111CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JobSite.Props = keyof JobSite.Props,
-  > = $Osdk.Instance<JobSite, OPTIONS, K>;
+    K extends keyof Isco7111CrosswalkEdge.Props = keyof Isco7111CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7111CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JobSite.Props = keyof JobSite.Props,
+    K extends keyof Isco7111CrosswalkEdge.Props = keyof Isco7111CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface JobSite extends $ObjectTypeDefinition {
+export interface Isco7111CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'JobSite';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7111CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: JobSite.ObjectSet;
-    props: JobSite.Props;
-    linksType: JobSite.Links;
-    strictProps: JobSite.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'JobSite';
-    description: 'A physical house-building construction site tracked for scheduling, logistics, and structural quality.';
-    displayName: 'Job Site';
+    objectSet: Isco7111CrosswalkEdge.ObjectSet;
+    props: Isco7111CrosswalkEdge.Props;
+    linksType: Isco7111CrosswalkEdge.Links;
+    strictProps: Isco7111CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7111CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7111 concepts to external registries.';
+    displayName: 'ISCO-7111 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,22 +160,30 @@ export interface JobSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCrews: $ObjectMetadata.Link<HouseBuilderCrew, false>;
-      continuityPlans: $ObjectMetadata.Link<HousingContinuityPlan, true>;
-      governingDecisions: $ObjectMetadata.Link<GovernorDecision, false>;
-      safetyRecords: $ObjectMetadata.Link<WorkerSafetyRecord, true>;
-      supplyOrders: $ObjectMetadata.Link<SupplyOrder, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7111ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface JobSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,33 +217,33 @@ export interface JobSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'MappingRelation'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Phase'
+       *   display name: 'OntologyVerificationState'
        */
-      phase: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteAddress'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'TargetConceptCode'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StructuralQualityScore'
+       *   display name: 'TargetSchemeCode'
        */
-      structuralQualityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,21 +257,21 @@ export interface JobSite extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.JobSite';
+    rid: 'ri.Isco7111CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const JobSite = {
+export const Isco7111CrosswalkEdge = {
   type: 'object',
-  apiName: 'JobSite',
+  apiName: 'Isco7111CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.JobSite',
+    rid: 'ri.Isco7111CrosswalkEdge',
   },
-} satisfies JobSite & { internalDoNotUseMetadata: { rid: string } } as JobSite;
+} satisfies Isco7111CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7111CrosswalkEdge;
